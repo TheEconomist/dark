@@ -23,3 +23,18 @@ hr {
 header {
     --mb-masthead-border: 0.0625rem solid #595959 !important;
 }
+/*
+ * Components that are intentionally dark on the original site (e.g. the
+ * "Insider" featured video box on the homepage). content.js swaps the
+ * greyscale variables globally, which would turn these light with
+ * unreadable text, so restore the site's original values inside them.
+ * Matched via the stable `insider-sponsorship` class, since the other
+ * class names are build hashes that change between deploys.
+ */
+div:has(> .insider-sponsorship) {
+    --mb-colour-greyscale-london-5: #0D0D0D !important;
+    --mb-colour-greyscale-london-20: #333333 !important;
+    --mb-colour-greyscale-london-85: #D9D9D9 !important;
+    --mb-colour-greyscale-london-100: #FFFFFF !important;
+    --mb-colour-base-chicago-30: #1F2E7A !important;
+}
